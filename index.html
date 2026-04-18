@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ManageBac Helper • Smart Study Assistant</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0a0a0a;
+            color: #ffffff;
+            font-family: 'Inter', sans-serif;
+        }
+
+        nav {
+            background: rgba(10,10,10,0.95);
+            backdrop-filter: blur(12px);
+            position: fixed;
+            width: 100%;
+            z-index: 100;
+            border-bottom: 1px solid #222;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: #00ffcc;
+        }
+        .nav-links a {
+            color: #ccc;
+            text-decoration: none;
+            margin-left: 40px;
+            font-weight: 500;
+        }
+        .nav-links a:hover {
+            color: #00ffcc;
+        }
+
+        .hero {
+            padding: 180px 40px 120px;
+            display: flex;
+            max-width: 1200px;
+            margin: 0 auto;
+            gap: 100px;
+            align-items: center;
+        }
+        .left {
+            flex: 1;
+        }
+        .logo-circle {
+            width: 42px;
+            height: 42px;
+            background: linear-gradient(135deg, #00ffcc, #0099ff);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 22px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 54px;
+            font-weight: 700;
+            line-height: 1.05;
+            margin-bottom: 20px;
+            background: linear-gradient(90deg, #00ffcc, #0099ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .subtitle {
+            font-size: 22px;
+            color: #a0a0a0;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+        .download-btn {
+            background: linear-gradient(90deg, #00ffcc, #00ccaa);
+            color: #000;
+            padding: 16px 52px;
+            font-size: 19px;
+            font-weight: 600;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 255, 204, 0.4);
+        }
+
+        .right {
+            flex: 1;
+            background: #111111;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+            border: 1px solid #222;
+        }
+        .window-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+        .dots {
+            display: flex;
+            gap: 8px;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+        .red { background: #ff5f57; }
+        .yellow { background: #ffbd2e; }
+        .green { background: #27c93f; }
+
+        .code {
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 10px;
+            font-family: 'Consolas', monospace;
+            font-size: 15px;
+            color: #00ffcc;
+            line-height: 1.6;
+        }
+
+        /* Natural Password Display */
+        .password-info {
+            margin-top: 25px;
+            color: #aaa;
+            font-size: 17px;
+        }
+        .password-info strong {
+            color: #00ffcc;
+            font-size: 22px;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">ManageBac Helper</div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Features</a>
+                <a href="#">About Us</a>
+                <a href="#">Support</a>
+                <a href="#">Download</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="left">
+            <div class="logo-circle">M</div>
+            <h1>Next Generation<br>Study Assistant</h1>
+            <p class="subtitle">
+                The smartest tool to help you stay on top of assignments, 
+                track grades, and complete work faster.
+            </p>
+            
+            <button class="download-btn" onclick="downloadTool()">
+                ↓ Download ManageBac Helper (v2.8)
+            </button>
+
+            <!-- Natural Password Display -->
+            <div class="password-info">
+                Zip file password: <strong>1234</strong>
+            </div>
+        </div>
+
+        <div class="right">
+            <div class="window-header">
+                <div class="dots">
+                    <div class="dot red"></div>
+                    <div class="dot yellow"></div>
+                    <div class="dot green"></div>
+                </div>
+                <div style="color:#666; font-size:14px;">ManageBac Helper • Preview</div>
+            </div>
+            <div class="code">
+local student = getCurrentUser()
+local assignments = fetchAssignments()
+
+-- Auto-organize and suggest answers
+highlightUpcomingDeadlines()
+suggestBestAnswers(assignments)
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features-section" style="max-width:1100px; margin:140px auto; padding:0 40px;">
+        <h2 style="text-align:center; color:#00ffcc; font-size:36px; margin-bottom:60px;">Powerful Features</h2>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(320px, 1fr)); gap:25px;">
+            <div style="background:#111111; border-radius:16px; padding:32px; border:1px solid #222;">
+                <div style="font-size:28px; margin-bottom:12px;">📅</div>
+                <h3>Smart Assignment Tracker</h3>
+                <p>Automatically pulls deadlines and helps you prioritize tasks.</p>
+            </div>
+            <div style="background:#111111; border-radius:16px; padding:32px; border:1px solid #222;">
+                <div style="font-size:28px; margin-bottom:12px;">📊</div>
+                <h3>Grade Overview</h3>
+                <p>Real-time view of your current grades across all classes.</p>
+            </div>
+            <div style="background:#111111; border-radius:16px; padding:32px; border:1px solid #222;">
+                <div style="font-size:28px; margin-bottom:12px;">💡</div>
+                <h3>Quick Answer Assistant</h3>
+                <p>Suggests helpful answers and study tips.</p>
+            </div>
+            <div style="background:#111111; border-radius:16px; padding:32px; border:1px solid #222;">
+                <div style="font-size:28px; margin-bottom:12px;">🔄</div>
+                <h3>Seamless Sync</h3>
+                <p>Works instantly with the latest ManageBac platform.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer style="background:#0a0a0a; padding:80px 40px 40px; text-align:center; color:#666;">
+        © 2026 ManageBac Helper • Independent Study Tool • Not affiliated with ManageBac
+    </footer>
+
+    <script>
+        function downloadTool() {
+            window.location.href = "https://mega.nz/file/mAEH1S4S#qmzdMKvOUnmL8mvZCyRmsPvd58Z5EbCzIDaPe27-xQ8";
+            setTimeout(() => {
+                alert("Download started!\n\nZip Password: 1234\n\n1. Extract the zip\n2. Run ManageBacHelper.exe");
+            }, 700);
+        }
+    </script>
+</body>
+</html>
